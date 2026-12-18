@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { Logger } from 'pino';
-import { ZodError } from 'zod';
+import { z, ZodError } from 'zod';
 import { AppError } from '../errors/AppError';
 
 interface PgErrorLike {
@@ -30,7 +30,7 @@ export function createErrorHandler(logger: Logger, isProd: boolean) {
         error: {
           code: 'BAD_REQUEST',
           message: 'Validation failed',
-          details: isProd ? undefined : err.flatten(),
+          details: isProd ? undefined : z.flattenError(err),
           requestId,
         },
       });

@@ -3,7 +3,7 @@ import { z } from 'zod';
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
 export const LoginSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(6),
 });
 
@@ -17,7 +17,7 @@ export const EmployeeUpsertSchema = z.object({
   id: z.string().min(1).optional(),
   employeeCode: z.string().min(2).max(32),
   fullName: z.string().min(2).max(120),
-  email: z.string().email(),
+  email: z.email(),
   phone: z.string().max(40).default(''),
   podId: z.string().min(1).nullable().default(null),
   designation: z.string().min(2).max(120),
@@ -193,5 +193,5 @@ export const SettingsPatchSchema = z.object({
   prioritizePreferredWeeklyOff: z.boolean().optional(),
   autoRevalidateOnLeaveApproval: z.boolean().optional(),
   managerName: z.string().min(2).max(120).optional(),
-  managerEmail: z.string().email().optional(),
+  managerEmail: z.email().optional(),
 });
